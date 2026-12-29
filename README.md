@@ -1,56 +1,58 @@
-# CONNECT
+# Alive
 
-CONNECT is an MVP social platform where the home feed is an infinite spatial canvas. Posts are positioned as nodes, can be panned and zoomed like a design tool, and open into social detail views with comments and interactions.
+**Every subject has a living place to talk about it.** Search for anything. If it is here, join the conversation. If it is not, start it.
 
-## Stack
+Alive replaces CONNECT. The unit is a subject, not a post. It shares accounts and its database with [Frenzy (vzn)](https://github.com/anticalvin/FRENZY).
 
-- Vite
-- React
-- TypeScript
-- Tailwind CSS
-- Zustand
-- Supabase Auth, Postgres, Storage, and Realtime
+## What is in it
+
+- **Topics** with four views: Talk (live, in order), Ideas, Library (sources, saved, Frenzy work) and About (people, connections).
+- **Ideas that connect.** A question, idea or source can be answered, supported, challenged or built on, and linked to an idea in any other topic.
+- **Atlas**, a map of every topic. A list view holds the same thing. Nobody has to use the map to reach a conversation.
+- **Works offline.** The app, the topics and what you have read open with no connection. What you write is kept and sent once, later.
+- **Nearby.** Phones on the same Wi-Fi or hotspot talk directly, with no internet. Pair by QR code.
+- **Public relays**, off by default, so topics can carry on through Nostr if the cloud is down.
+- **Accessible.** WCAG 2.2 AA checks on every screen, text to 160%, easier letter shapes, higher contrast, less motion, read aloud, full keyboard use, 44px targets.
+
+## How a message travels
+
+Everything written is saved on the device and signed with the device's own key (secp256k1, the scheme Nostr uses). The same signed message can then go by any route, and copies are recognised by id.
+
+| Route | Needs | Notes |
+| --- | --- | --- |
+| Cloud | Internet and an account | Supabase. Row level security decides everything |
+| Nearby | Same local network | WebRTC with no servers. Messages hop up to 6 devices, and newcomers catch up |
+| Relays | Internet, opted in | Public and permanent. Signatures are checked before anything is shown |
+
+Being straight about limits:
+
+- **Bluetooth is not possible in a web app.** Bitchat's Bluetooth mesh needs a native app. Nearby is the browser equivalent and needs a shared Wi-Fi or hotspot.
+- Conversations are **public**. There are no private messages here, and nothing claims to be anonymous.
+- The app has to have been opened online once before it can start offline.
 
 ## Run
 
 ```bash
 npm install
-npm run dev
+npm run dev      # uses the live Frenzy project
+npm test         # real SQL on a local Postgres, plus phones and desktop in a browser
+ENGINE=webkit npm test   # the same in Safari's engine (npx playwright install webkit)
 ```
 
-Open `http://127.0.0.1:5173`.
+Browser tests use installed Google Chrome by default. No environment variables are needed. `VITE_ALIVE_URL`, `VITE_ALIVE_KEY` and `VITE_ALIVE_RELAYS` override the defaults.
 
-## Production Backend
+## Database
 
-CONNECT requires Supabase environment variables for auth, profiles, posts, comments, reactions, and media storage:
+`supabase/migrations/0007_alive.sql` then `0008_alive_starter_topics.sql`. They only add `alive_*` objects. `node tests/fingerprint.mjs` prints a hash to compare a live database with this repo. Starter topics come from `supabase/topics.txt` (`npm run seed`). They are places to talk, with no invented people or messages.
 
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the Supabase SQL editor.
-3. Copy `.env.example` to `.env.local`.
-4. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-5. Restart `npm run dev`.
+Moderating, in the Supabase Table Editor:
 
-For Vercel, add the same two environment variables in the Vercel project settings. CONNECT uses Supabase auth, profiles, posts, comments, likes, reposts, bookmarks, follows-ready tables, media storage, realtime feed refreshes, and persisted canvas coordinates.
+- Reports arrive in `alive_reports`.
+- Set `hidden_at` on a row in `alive_nodes` or `alive_topics` to hide it.
+- Add a `user_id` to `alive_bans` to stop someone posting.
 
-Media uploads use the `connect-media` Supabase Storage bucket created by `supabase/schema.sql`.
+## Before a big launch
 
-Google, Apple, and phone auth buttons call Supabase only where supported. Provider credentials and SMS delivery must be configured in the Supabase dashboard before those methods can complete.
-
-## MVP Features
-
-- Separate real email/password sign-in and sign-up through Supabase.
-- Magic link, Google, Apple, and phone auth entry points with configuration-required states where provider setup is missing.
-- Clean username allocation that preserves the requested name and only adds simple numeric suffixes when needed.
-- Infinite dotted canvas with pan, wheel zoom, pinch zoom, reset view, and jump to latest.
-- Functional Explore view with trending posts, media, and people.
-- Viewport culling for canvas posts.
-- Text, photo, and video composer with draft preview.
-- Sorting, media filters, post type filters, and search by keyword, username, hashtag, or type.
-- Feed style modes: Classic, Signal Clusters, Gallery Flow, Orbit, and Mosaic Boards.
-- Click or tap post cards to open a detailed social post view with Escape and outside-click close.
-- Like, comment, repost, bookmark, and share actions.
-- First-open onboarding creates a profile that is reflected in the profile view and used for new posts.
-- Owner-aware profiles with Edit profile, Supabase profile saving, and Follow on other profiles.
-- Photo/video file pickers work with mobile photo libraries, including iPhone Safari.
-- Responsive desktop sidebar and mobile bottom navigation.
-- X-style profile pages with Instagram-like media grid.
+- Add the site's address to Supabase, Authentication, URL Configuration, Redirect URLs, or email links will open Frenzy.
+- Set up custom SMTP. The built-in sender allows only a few emails an hour.
+- Free Supabase projects pause when idle.
