@@ -1,21 +1,13 @@
 {
+  "framework": "vite",
   "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "connect.*-onthewall\\.vercel\\.app"
-        }
-      ],
-      "destination": "https://connect.awakencult.com/$1",
-      "permanent": true
-    }
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "connect.*-onthewall\\.vercel\\.app" }], "destination": "https://connect.awakencult.com/$1", "permanent": true }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "rewrites": [{ "source": "/((?!assets/|sw\\.js).*)", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }, { "key": "X-Frame-Options", "value": "DENY" },
+      { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=()" } ] }
   ]
 }

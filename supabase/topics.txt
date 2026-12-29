@@ -1,0 +1,144 @@
+# title | field | description | connected to (titles; > means "is part of") | also known as
+Artificial intelligence|technology|Machines that learn, reason and create, and what that means for everyone else.|Mathematics,Consciousness,Ethics|ai,machine intelligence
+Machine learning|technology|Teaching computers from examples instead of rules.|>Artificial intelligence,Statistics|ml,deep learning
+Language models|technology|Systems trained on text: how they work, where they fail, how people use them.|>Artificial intelligence,Language|llm,llms,chatbots
+AI safety|technology|Keeping powerful systems understandable, controllable and useful.|>Artificial intelligence,Ethics|alignment
+Robotics|technology|Machines that sense, move and act in the physical world.|Artificial intelligence,Engineering|robots
+Humanoid robots|technology|The engineering and use of robots shaped like us.|>Robotics|humanoids
+Open source|technology|Software and hardware anyone can read, change and share.|Programming,The commons|foss,free software
+Programming|technology|Writing software: languages, tools, craft and habits.|Mathematics|coding,software
+Web development|technology|Building for the open web.|>Programming,Design|frontend
+Cybersecurity|technology|Protecting systems and people, and learning from failures.|Programming,Privacy|infosec,security
+Privacy|society|Who knows what about you, and who should.|Ethics,Law|data protection
+Decentralised networks|technology|Communication without a single owner: mesh, peer to peer, federated.|Privacy,Open source|mesh networks,p2p
+Computer graphics|technology|Rendering, simulation and pictures made by calculation.|Mathematics,Animation|cg,rendering
+Virtual reality|technology|Immersive spaces and what they are good for.|Computer graphics,Games|vr,ar,mixed reality
+Human interfaces|technology|How people and machines understand each other.|Design,Neuroscience|hci,user interfaces
+Quantum computing|technology|Computing with quantum states: real progress, open problems.|Quantum physics,Mathematics|
+Semiconductors|technology|How chips are designed, made and fought over.|Engineering,Geopolitics|chips,microchips
+Electronics|making|Circuits, repair and building things that switch on.|Engineering|circuits
+Accessibility|technology|Making things everyone can use.|Human interfaces,Disability|a11y
+Physics|science|What the universe is made of and the rules it seems to follow.|Mathematics|
+Quantum physics|science|The strange, precise behaviour of very small things.|>Physics|quantum mechanics
+Cosmology|science|The origin, shape and fate of the universe.|>Physics,Astronomy|big bang
+Astronomy|science|Looking up, carefully.|Physics,Space exploration|stargazing
+Space exploration|science|Probes, telescopes, crews and where to go next.|Engineering|spaceflight,nasa
+Mars|science|The planet, the missions, and whether anyone should live there.|>Space exploration|
+Mathematics|science|Patterns, proof and the pleasure of being certain.|Philosophy|maths,math
+Statistics|science|Reasoning honestly under uncertainty.|>Mathematics|probability
+Chemistry|science|Matter, bonds and reactions.|Physics|
+Materials science|science|Why things are strong, light, clear or conductive.|Chemistry,Engineering|
+Biology|science|Living things at every scale.|Chemistry|
+Evolution|science|How life changes, and what that explains.|>Biology|natural selection
+Genetics|science|Genes, inheritance and editing.|>Biology,Medicine|dna,crispr
+Origin of life|science|How chemistry became biology.|Biology,Chemistry|abiogenesis
+Life beyond Earth|science|Whether anyone is out there, and how we would know.|Astronomy,Origin of life|aliens,seti,astrobiology
+Fusion energy|science|Making a star on Earth, and keeping it running.|Physics,Energy|nuclear fusion
+Science communication|science|Explaining hard things without breaking them.|Education,Journalism|
+Neuroscience|mind|Brains: how they work, and what we do not know.|Biology,Psychology|the brain
+Consciousness|mind|Why there is something it is like to be you.|Philosophy,Neuroscience|sentience,the hard problem
+Psychology|mind|Behaviour, thought and feeling, studied.|Mental health|
+Philosophy|mind|Asking better questions about nearly everything.|Ethics|
+Ethics|mind|What we owe each other.|>Philosophy|morality
+Free will|mind|Whether you chose to read this.|>Philosophy,Neuroscience|determinism
+Meaning|mind|What makes a life feel worth it.|Philosophy,Religion|purpose,meaning of life
+Religion|mind|Belief, practice, doubt and community.|Philosophy,History|faith,spirituality
+Memory|mind|How we keep the past, and how it changes.|Neuroscience|
+Dreams|mind|What happens at night, and what it might mean.|Sleep,Consciousness|lucid dreaming
+Creativity|mind|Where ideas come from and how to have more.|Art,Psychology|
+Learning|mind|How people get good at things.|Education,Memory|studying
+Attention|mind|Focus, distraction and who is competing for yours.|Psychology,Social media|focus
+Language|mind|How we speak, sign, write and change our words.|Culture,Translation|linguistics
+Translation|mind|Carrying meaning between languages.|>Language,Literature|
+Mental health|health|Living with your own mind, with support and without shame.|Health|anxiety,depression
+Health|health|Looking after bodies, honestly.|Medicine|wellbeing
+Medicine|health|Treatment, evidence and care.|Biology|
+Sleep|health|The third of life we rarely discuss.|Health,Neuroscience|insomnia
+Nutrition|health|What to eat, and how sure anyone is.|Health,Food|diet
+Exercise|health|Moving more, at any level.|Health,Sport|fitness
+Longevity|health|Living longer, and living well for longer.|Medicine,Ageing|life extension
+Ageing|health|Growing older: bodies, families and freedom.|Health,Care|aging
+Disability|health|Lived experience, access and rights.|Care,Human rights|
+Neurodiversity|health|Autism, ADHD, dyslexia and other ways of thinking.|Disability,Psychology|autism,adhd
+Grief|health|Losing someone, and carrying on.|Mental health|loss,bereavement
+Care|society|The work of looking after people.|Parenting|caregiving
+Parenting|society|Raising people.|Education|
+Friendship|society|Making friends, keeping them, losing touch.|Loneliness|
+Loneliness|society|Why it is common, and what actually helps.|Mental health,Cities|
+Education|society|What school is for, and what it could be.|Learning|schools,teaching
+History|society|How we got here.|Culture|
+Culture|society|The things people share, and argue about.|Art|
+Politics|society|Deciding how to live together.|Democracy|
+Democracy|society|How it works, fails and gets repaired.|>Politics|voting,elections
+Geopolitics|society|Power between nations.|Politics,History|international relations
+Law|society|Rules, rights and how they are used.|Politics|
+Human rights|society|What everyone is owed.|Law,Ethics|
+Economics|society|How resources move and who decides.|Politics,Work|economy
+Work|society|Jobs, meaning, fairness and change.|Economics|labour,careers
+Future of work|society|What people will do as machines do more.|>Work,Artificial intelligence|automation
+Startups|society|Starting companies, honestly.|Work,Technology and society|entrepreneurship
+Money|society|Earning, saving, debt and how it feels.|Economics|personal finance
+Journalism|society|Finding out, checking and telling.|Politics,Writing|news,the press
+Misinformation|society|False stories: why they spread, how to check.|Journalism,Social media|fake news
+Social media|society|What it did to us, and what could replace it.|Technology and society|social networks
+Technology and society|society|What tools change about people.|Ethics,Artificial intelligence|
+The commons|society|Things we own together, and how to keep them.|Economics|
+Universal basic income|society|Giving everyone money: evidence and arguments.|Economics,Future of work|ubi
+Climate change|nature|The science, the choices and the feelings.|Energy,Ecology|global warming,climate
+Energy|nature|Where power comes from.|Engineering|electricity
+Renewable energy|nature|Sun, wind, water, storage and grids.|>Energy,Climate change|solar,wind power
+Ecology|nature|How living things depend on each other.|Biology|ecosystems
+Oceans|nature|Most of the planet, mostly unseen.|Ecology|the sea,marine biology
+Forests|nature|Trees, fungi and the slow life between.|Ecology|trees
+Fungi|nature|Mushrooms, mycelium and networks underground.|Forests,Food|mushrooms
+Animals|nature|Other minds we share the place with.|Ecology,Biology|wildlife
+Birds|nature|Watching, listening and counting.|>Animals|birdwatching
+Weather|nature|Storms, seasons and forecasts.|Climate change|meteorology
+Gardening|making|Growing things, in fields or on windowsills.|Food,Ecology|plants
+Water|nature|Rivers, rain, supply and rights.|Oceans,Ecology|
+Art|arts|Making and looking.|Culture|
+Photography|arts|Light, timing and paying attention.|>Art,Film|photos,film photography
+Film|arts|Cinema: watching it, making it.|Storytelling|movies,cinema
+Music|arts|Hearing it, playing it, needing it.|Culture|
+Electronic music|arts|Synths, drum machines, clubs and bedrooms.|>Music,Electronics|synths,techno
+Sound|arts|Noise, silence, recording and listening.|Music,Physics|sound design
+Generative art|arts|Pictures and sounds made by systems.|>Art,Programming|creative coding,p5
+Design|arts|Deciding how things look, feel and work.|Art|
+Typography|arts|The shape of words.|>Design|fonts
+Architecture|arts|Buildings, and living inside them.|Design,Cities|
+Fashion|arts|What we wear and what it says.|Design,Culture|clothes
+Animation|arts|Making still things move.|Film,Art|
+Dance|arts|Bodies, rhythm and rooms.|Music|
+Theatre|arts|Live stories in a shared room.|Storytelling|theater
+Literature|arts|Books that stay with you.|Writing|books,reading
+Poetry|arts|Few words, chosen well.|>Literature|poems
+Writing|arts|Getting it down, then getting it right.|Language|
+Storytelling|arts|How stories work on us.|Writing|
+Science fiction|arts|Imagined futures, and what they say about now.|Literature,Space exploration|sci-fi
+Comics|arts|Drawn stories, from strips to manga.|Storytelling,Art|manga,graphic novels
+Games|play|Playing them, making them, thinking about them.|Storytelling,Programming|video games,gaming
+Board games|play|Tables, rules and rivals.|>Games|tabletop
+Chess|play|Sixty-four squares.|>Games,Mathematics|
+Sport|play|Playing, watching, belonging.|Culture|sports
+Football|play|The one played with feet, mostly.|>Sport|soccer
+Running|play|One foot, then the other.|>Sport,Exercise|
+Cycling|play|Bikes for getting around and going far.|Transport,Exercise|bikes
+Outdoors|play|Walking, climbing, camping, being outside.|Exercise,Forests|hiking,climbing
+Engineering|making|Making things that work, and keep working.|Mathematics|
+3D printing|making|From file to object.|>Engineering,Design|
+Woodworking|making|Joints, grain and patience.|Forests,Repair|carpentry
+Repair|making|Fixing instead of replacing.|Electronics,The commons|right to repair
+Food|making|Cooking, eating and where it comes from.|Culture|cooking,recipes
+Coffee|making|Beans, brewing and arguing about both.|>Food|
+Textiles|making|Knitting, weaving, sewing, dyeing.|Fashion|knitting,sewing
+Cities|places|How they grow and who they are for.|Architecture|urbanism
+Housing|places|Having somewhere to live.|Cities,Economics|rent
+Transport|places|Trains, buses, streets and getting there.|Cities|public transport,trains
+Travel|places|Going elsewhere, thoughtfully.|Culture|
+Migration|places|Leaving, arriving and belonging.|Human rights,Geopolitics|immigration
+Neighbourhoods|places|The few streets you know best.|Cities,Friendship|local community
+Lagos|places|Africa's biggest city, in its own words.|Cities|
+London|places|Old, enormous, always under construction.|Cities|
+Tokyo|places|Density, detail and last trains.|Cities|
+Paris|places|Beyond the postcard.|Cities|
+New York|places|Five boroughs, eight million opinions.|Cities|nyc
