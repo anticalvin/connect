@@ -22,7 +22,7 @@ const P: Record<string, ReactNode> = {
   question: <><path d="M12 3.500 20.500 12 12 20.500 3.500 12z" /><path d="M10 10.300c.2-1.200 1-1.800 2-1.800 1.200 0 2 .8 2 1.800 0 1.400-2 1.500-2 2.900M12 15.500v.1" /></>, idea: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.600" fill="currentColor" stroke="none" /></>, source: <path d="M6 4.500h9l3 3V19.500H6zM9 11h6M9 15h6" />, say: <path d="M4.500 6h15v10H11l-4 3.500V16H4.500z" />,
 }
 export const Icon = ({ n, s = 22 }: { n: string; s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{P[n]}</svg>
-export const Mark = ({ s = 28 }: { s?: number }) => <svg width={s} height={s} viewBox="96 132 272 272" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="36" strokeLinecap="round"><circle cx="232" cy="268" r="112" /><path d="M344 156v224" /></g><circle cx="232" cy="268" r="40" fill="var(--live)" /></svg>
+export const Mark = ({ s = 28 }: { s?: number }) => <span className="mark" style={{ fontSize: s / 16 + 'rem' }}>alive</span>
 
 type B = ButtonHTMLAttributes<HTMLButtonElement> & { icon?: string; look?: 'solid' | 'line' | 'bare' | 'live' | 'danger' }
 export const Btn = ({ icon, look = 'line', children, onClick, className = '', ...r }: B) => <button type="button" className={`btn ${look} ${className}`} onClick={(e) => { hap(); onClick?.(e) }} {...r}>{icon && <Icon n={icon} s={19} />}{children}</button>
@@ -35,9 +35,8 @@ export const KindTag = ({ k }: { k: Kind }) => k === 'say' ? null : <span classN
 export function TopicRow({ t, note, onPick }: { t: Topic; note?: string; onPick?: () => void }) {
   const f = useStore((s) => s.follows[t.key])
   return <a className="topicrow" href={'#' + topicUrl(t.key)} onClick={(e) => { hap(); if (onPick) { e.preventDefault(); onPick() } }}>
-    <span className={`orb ${f ? 'mine' : t.count ? 'on' : ''}`} aria-hidden="true" />
     <span className="grow"><b dir="auto">{t.title}</b><span className="dim" dir="auto">{note ?? (t.description || 'No description yet')}</span></span>
-    {f?.unread ? <span className="unread" aria-label={plural(f.unread, 'new message')}>{f.unread > 99 ? '99+' : f.unread}</span> : t.last ? <time className="dim small" dateTime={t.last}>{ago(t.last)}</time> : null}
+    {f?.unread ? <span className="unread" aria-label={plural(f.unread, 'new message')}>{f.unread > 99 ? '99+' : f.unread}</span> : t.last ? <time className="dim small" dateTime={t.last}>{ago(t.last)}</time> : f ? <span className="dim small">Following</span> : null}<Icon n="next" s={16} />
   </a>
 }
 export const Empty = ({ title, children }: { title: string; children?: ReactNode }) => <div className="empty"><h2>{title}</h2>{children}</div>

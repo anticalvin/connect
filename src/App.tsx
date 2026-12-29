@@ -23,7 +23,7 @@ function Dock({ at }: { at: string }) {
 }
 function Side({ at }: { at: string }) {
   const follows = useStore((s) => s.follows), topics = useStore((s) => s.topics)
-  return <aside className="side"><a className="brand" href="#/"><Mark s={30} />Alive</a>
+  return <aside className="side"><a className="brand" href="#/"><Mark s={26} /></a>
     <a className="sidesearch" href="#/search"><Icon n="search" s={18} />Search<kbd>⌘K</kbd></a>
     <nav aria-label="Main">{TABS.filter((t) => t[0] !== '+').map(([to, icon, name]) => <a key={to} href={'#' + to} aria-current={to === at ? 'page' : undefined}><Icon n={icon} />{name}</a>)}</nav>
     <Btn look="live" icon="plus" onClick={() => openSheet({ name: 'create' })}>Start something</Btn>
@@ -40,7 +40,7 @@ function Look() {
   const p = useStore((s) => s.prefs)
   useEffect(() => {
     const m = matchMedia('(prefers-color-scheme: light)'), d = document.documentElement
-    const f = () => { const t = p.theme === 'auto' ? (m.matches ? 'light' : 'dark') : p.theme; d.dataset.theme = t; d.style.fontSize = p.text + '%'; d.toggleAttribute('data-easy', p.easyFont); d.toggleAttribute('data-contrast', p.contrast); if (p.calm) d.dataset.calm = '1'; else delete d.dataset.calm; document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? (p.contrast ? '#000000' : '#141513') : p.contrast ? '#ffffff' : '#f8f7f2'); try { localStorage.setItem('alive-look', JSON.stringify({ t: p.theme === 'auto' ? '' : p.theme, s: p.text })) } catch { /* fine */ } }
+    const f = () => { const t = p.theme === 'auto' ? (m.matches ? 'light' : 'dark') : p.theme; d.dataset.theme = t; d.style.fontSize = p.text + '%'; d.toggleAttribute('data-easy', p.easyFont); d.toggleAttribute('data-contrast', p.contrast); if (p.calm) d.dataset.calm = '1'; else delete d.dataset.calm; document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? (p.contrast ? '#000000' : '#000000') : p.contrast ? '#ffffff' : '#ffffff'); try { localStorage.setItem('alive-look', JSON.stringify({ t: p.theme === 'auto' ? '' : p.theme, s: p.text })) } catch { /* fine */ } }
     const g = () => { f(); dispatchEvent(new Event('alive-look')) }; g(); m.addEventListener('change', g); return () => m.removeEventListener('change', g)
   }, [p])
   return null
@@ -59,7 +59,7 @@ export function App() {
   }, [])
   const deep = a === 't' || a === 'i', at = a === 't' ? topicUrl(b) : a === 'p' ? '' : a === 'search' ? '/' : '/' + a
   const title = useStore((s) => (a === 't' ? s.topics[b]?.title : '') || ({ atlas: 'Atlas', nearby: 'Nearby', you: 'You', i: 'Idea', join: 'Nearby' } as Record<string, string>)[a] || '')
-  useEffect(() => { document.title = title ? `${title} · Alive` : 'Alive' }, [title])
+  useEffect(() => { document.title = title ? `${title} · alive` : 'alive' }, [title])
   return <div className={`app ${deep ? 'deep' : ''}`}><Look /><a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
     <Side at={at} />
     <div className="stage"><Net />
@@ -75,7 +75,7 @@ export function App() {
   </div>
 }
 function Intro() {
-  return <div className="intro" role="dialog" aria-modal="true" aria-labelledby="hello"><div className="introin"><Mark s={72} /><h1 id="hello">Every subject has a living place to talk about it.</h1>
+  return <div className="intro" role="dialog" aria-modal="true" aria-labelledby="hello"><div className="introin"><Mark s={26} /><h1 id="hello">Every subject has a living place to talk about it.</h1>
     <ul><li><Icon n="search" />Search for anything. If it isn’t here yet, start it.</li><li><Icon n="idea" />Ask, answer and challenge. Ideas connect to other ideas.</li><li><Icon n="nearby" />Works offline. Phones near each other can talk with no internet.</li></ul>
     <Btn look="live" autoFocus onClick={() => setPrefs({ seenIntro: true })}>Look around</Btn><p className="dim small">Conversations here are public. No account needed to read.</p></div></div>
 }

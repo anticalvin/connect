@@ -11,7 +11,7 @@ export function Home({ searching }: { searching: boolean }) {
   const [q, setQ] = useState(''), box = useRef<HTMLInputElement>(null), scroll = useRef<HTMLDivElement>(null)
   useEffect(() => { if (searching) box.current?.focus() }, [searching])
   return <div className="view" ref={scroll}>
-    {!q && !searching && <header className="hometop"><Mark s={34} /><h1>What do you want to talk about?</h1></header>}
+    {!q && !searching && <header className="hometop"><Mark s={26} /><h1>What do you want to talk about?</h1></header>}
     <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); box.current?.blur() }}>
       <Icon n="search" /><input ref={box} type="search" enterKeyHint="search" autoComplete="off" placeholder="Search any subject" aria-label="Search any subject" value={q} onFocus={() => { if (!searching) go('/search') }} onChange={(e) => setQ(e.target.value)} />
       {(q || searching) && <IconBtn n="close" label="Clear search" onClick={() => { setQ(''); go('/') }} />}

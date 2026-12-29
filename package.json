@@ -13,7 +13,6 @@
     "build:test": "VITE_ALIVE_URL=http://alive-test.invalid VITE_ALIVE_KEY=test VITE_ALIVE_RELAYS=ws://alive-test.invalid/relay vite build --outDir dist-test --logLevel error"
   },
   "dependencies": {
-    "@fontsource-variable/schibsted-grotesk": "5.3.1",
     "@fontsource/atkinson-hyperlegible": "5.3.1",
     "@noble/curves": "2.5.0",
     "@noble/hashes": "2.5.0",

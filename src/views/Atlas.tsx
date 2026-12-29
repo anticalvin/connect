@@ -45,6 +45,7 @@ export default function Atlas({ focus }: { focus: string }) {
         const x = X(n.x), y = Y(n.y), r = n.r * k; if (x < -80 || x > W + 80 || y < -30 || y > H + 30) continue
         const mine = !!follows[n.t.key], on = n.t.key === sel; g.globalAlpha = sel && !near.has(n.t.key) && !on ? 0.4 : 1
         g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = mine ? live : n.t.count ? ink : bg; g.fill(); g.lineWidth = 1.5; g.strokeStyle = mine ? live : n.t.count ? ink : dim; g.stroke()
+        if (mine && !on) { g.beginPath(); g.arc(x, y, r + 3.5, 0, 7); g.stroke() }
         if (on) { g.beginPath(); g.arc(x, y, r + 6, 0, 7); g.lineWidth = 2; g.strokeStyle = ink; g.stroke() }
         g.font = `${on ? 700 : 500} ${fs}px ${font}`; const w = g.measureText(n.t.title).width; g.textAlign = 'center'
         const room = (on || V.z >= 0.6 || mine || n.t.count > 0 || near.has(n.t.key)) && fit(x - w / 2 - 3, y + r + 3, w + 6, fs + 5); if (on || room) { g.lineWidth = 4; g.strokeStyle = bg; g.strokeText(n.t.title, x, y + r + 4 + fs * 0.85); g.fillStyle = sel && !near.has(n.t.key) && !on ? dim : ink; g.fillText(n.t.title, x, y + r + 4 + fs * 0.85) }
